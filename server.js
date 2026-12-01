@@ -78,6 +78,9 @@ const discordTicketService = new DiscordTicketService({
   // Only tests point this elsewhere; production always talks to discord.com.
   apiBase: process.env.NODE_ENV === 'test' ? process.env.DISCORD_API_BASE_URL : undefined,
 });
+// Players join the Discord server as they log in. Set DISCORD_AUTO_JOIN=false to stop asking for that permission.
+const DISCORD_AUTO_JOIN = discordTicketService.isConfigured() && !/^(0|false|no|off)$/i.test(String(process.env.DISCORD_AUTO_JOIN ?? '').trim());
+const DISCORD_SCOPES = DISCORD_AUTO_JOIN ? 'identify guilds.join' : 'identify';
 // The Discord role every tournament winner gets. Set DISCORD_TOURNAMENT_WINNER_ROLE_ID to an empty value to turn it off.
 const TOURNAMENT_WINNER_ROLE_ID = String(process.env.DISCORD_TOURNAMENT_WINNER_ROLE_ID ?? '1543719308562137291').trim();
 
@@ -1558,6 +1561,12 @@ async function handleDiscordCallback(request, response, url) {
     });
     if (banned === 'closed') return redirect(response, '/?error=signups_closed');
     if (banned) { observability.count('auth_failures'); return redirect(response, '/?error=account_banned'); }
+    // Into the Discord server. Never holds up or blocks the login; the token is used here once and not stored.
+    if (DISCORD_AUTO_JOIN && String(token.scope || '').split(' ').includes('guilds.join')) {
+      discordTicketService.addGuildMember(profile.id, token.access_token).catch((error) => {
+        observability.log('warn', 'discord_auto_join_failed', { status: error instanceof DiscordTicketServiceError ? error.status : undefined, discord_code: error?.discordCode });
+      });
+    }
     const next = safeNextPath(parseCookies(request).dw_next);
     appendCookie(response, 'dw_next', '', { maxAge: 0 });
     appendCookie(response, 'dw_ref', '', { maxAge: 0 });
@@ -1625,7 +1634,7 @@ async function handleRequest(request, response, requestId) {
       const next = safeNextPath(url.searchParams.get('next'));
       appendCookie(response, 'dw_next', next || '', { maxAge: next ? 600 : 0 });
       const authorize = new URL('https://discord.com/api/oauth2/authorize');
-      authorize.search = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT_URI, response_type: 'code', scope: 'identify', state }).toString();
+      authorize.search = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT_URI, response_type: 'code', scope: DISCORD_SCOPES, state }).toString();
       return redirect(response, authorize.toString());
     }
     if (request.method === 'GET' && url.pathname === '/auth/discord/callback') return handleDiscordCallback(request, response, url);

@@ -16,7 +16,7 @@ Do not open a project file directly in a browser. This app needs its local serve
 3. Copy the client secret and put it only in `DISCORD_CLIENT_SECRET`.
 4. No bot permissions or privileged intents are needed for this login flow.
 
-The authorization request uses only `identify`. The browser receives an opaque, HttpOnly session cookie only; OAuth tokens never leave the server process.
+The authorization request asks for `identify`, plus `guilds.join` when the Discord bot (`DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`) is configured: right after logging in, the bot adds the player to that server. The bot must be in the server with **Create Invite**. Players banned on the site are not added, and a failed join never blocks the login. Set `DISCORD_AUTO_JOIN=false` to ask for `identify` only. The access token is used once for the join and never stored. The browser receives an opaque, HttpOnly session cookie only; OAuth tokens never leave the server process.
 
 ## Storage
 

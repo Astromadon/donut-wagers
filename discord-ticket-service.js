@@ -116,6 +116,22 @@ class DiscordTicketService {
     });
   }
 
+  /**
+   * Puts a player into the server with the access token from their login (needs the guilds.join scope).
+   * Discord answers 201 when it added them and 204 when they were already in; both mean they are in now.
+   * The bot must be in the server with the Create Invite permission.
+   */
+  async addGuildMember(discordId, accessToken) {
+    if (!this.isConfigured()) throw new DiscordTicketServiceError('Discord server joining is not configured.', 503);
+    if (!/^\d{15,22}$/.test(String(discordId || '')) || !accessToken) throw new DiscordTicketServiceError('Invalid Discord user or token.', 400);
+    await this.request(`/guilds/${this.guildId}/members/${encodeURIComponent(discordId)}`, {
+      method: 'PUT',
+      headers: { 'X-Audit-Log-Reason': 'Joined through DonutWagers login' },
+      body: JSON.stringify({ access_token: accessToken }),
+    });
+    return 'joined';
+  }
+
   /** Gives a server member a role. Discord answers 204, and giving a role they already have changes nothing. */
   async addMemberRole(discordId, roleId, reason) {
     if (!this.isConfigured()) throw new DiscordTicketServiceError('Discord roles are not configured.', 503);
