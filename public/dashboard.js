@@ -626,6 +626,8 @@ registerPage('app', (page) => {
   }
   $('#pref-background').checked = prefs.get('background') !== 'still';
   $('#pref-background').addEventListener('change', (event) => { prefs.set('background', event.target.checked ? 'moving' : 'still'); applyBackground(); });
+  $('#pref-announcements').checked = prefs.get('announcements') !== 'hidden';
+  $('#pref-announcements').addEventListener('change', (event) => { prefs.set('announcements', event.target.checked ? 'shown' : 'hidden'); applyAnnouncements(); });
   $('#start-break').addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const select = $('#break-length');
