@@ -314,6 +314,8 @@ const prefs = {
 };
 function applyBackground() { document.documentElement.classList.toggle('still-background', prefs.get('background') === 'still'); }
 applyBackground();
+function applyAnnouncements() { document.documentElement.classList.toggle('hide-announcements', prefs.get('announcements') === 'hidden'); }
+applyAnnouncements();
 
 /* ---------- Game selector ---------- */
 const games = { all: 'Minecraft', crystal: 'Crystal PvP', sword: 'Sword' };

@@ -6,6 +6,7 @@
 .backdrop > div { position: absolute; inset: -600px 0 0 -600px; background: url('/pattern.svg') 0 0 / 600px 600px; opacity: .055; animation: drift 80s linear infinite; will-change: transform; }
 @keyframes drift { to { transform: translate3d(600px, 600px, 0); } }
 .still-background .backdrop > div { animation: none; will-change: auto; }
+.hide-announcements #announcement-feed { display: none; }
 @media (prefers-reduced-motion: reduce) { .backdrop > div { animation: none !important; will-change: auto; } }
 
 #progress-bar { position: fixed; inset: 0 0 auto; z-index: 90; height: 2px; background: var(--accent); opacity: 0; transform: scaleX(0); transform-origin: left; }

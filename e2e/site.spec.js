@@ -216,6 +216,11 @@ test('profile tabs, settings, search, favorites, notifications, and filters all 
   await expect(page.locator('html')).toHaveClass(/still-background/);
   await page.reload();
   await expect(page.locator('#pref-background')).not.toBeChecked();
+  await page.locator('#pref-announcements').uncheck();
+  await expect(page.locator('html')).toHaveClass(/hide-announcements/);
+  await page.reload();
+  await expect(page.locator('#pref-announcements')).not.toBeChecked();
+  await expect(page.locator('html')).toHaveClass(/hide-announcements/);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download' }).click()]);
   expect(download.suggestedFilename()).toBe('donutwagers-data.json');
   await page.locator('#player-search-input').fill('kest');
