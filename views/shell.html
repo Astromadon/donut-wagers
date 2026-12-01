@@ -50,9 +50,6 @@
         <a href="/referrals" data-nav="referrals"><svg class="icon" aria-hidden="true"><use href="/icons.svg#users"/></svg><span class="label">Referrals</span></a>
         <a href="/cashback" data-nav="cashback"><svg class="icon" aria-hidden="true"><use href="/icons.svg#coins"/></svg><span class="label">Cashback</span></a>
         <div id="recent" data-auth-in hidden><h2><span class="label">Recently played</span></h2><div id="recent-list"></div></div>
-        <h2><span class="label">Profile</span></h2>
-        <a href="/profile" data-nav="profile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg><span class="label">Profile</span></a>
-        <a href="/settings" data-nav="settings"><svg class="icon" aria-hidden="true"><use href="/icons.svg#settings"/></svg><span class="label">Settings</span></a>
         <h2><span class="label">Help</span></h2>
         <a href="/support" data-nav="support"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bot"/></svg><span class="label">AI Support</span></a>
         {{staffNav}}
@@ -89,7 +86,7 @@
             <button id="profile-menu-toggle" class="profile-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu" aria-label="Account menu"><span class="js-avatar"><span class="avatar">{{avatar}}</span></span><svg class="icon chevron" aria-hidden="true"><use href="/icons.svg#down"/></svg></button>
             <div id="profile-menu" class="popover profile-menu" role="menu" aria-label="Account">
               <div class="profile-menu-head"><span class="js-avatar"><span class="avatar">{{avatar}}</span></span><div><b class="js-username">{{username}}</b><small>{{discordId}}</small></div></div>
-              <div class="menu-group"><a role="menuitem" href="/profile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg>Profile</a><button role="menuitem" id="open-statistics" type="button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#stats"/></svg>Statistics</button><a role="menuitem" href="/cashback"><svg class="icon" aria-hidden="true"><use href="/icons.svg#coins"/></svg>Cashback</a></div>
+              <div class="menu-group"><a role="menuitem" href="/profile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg>Profile</a><button role="menuitem" id="open-statistics" type="button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#stats"/></svg>Statistics</button><a role="menuitem" href="/cashback"><svg class="icon" aria-hidden="true"><use href="/icons.svg#coins"/></svg>Cashback</a><a role="menuitem" href="/settings"><svg class="icon" aria-hidden="true"><use href="/icons.svg#settings"/></svg>Settings</a></div>
               <form class="menu-group" method="post" action="/auth/logout"><button role="menuitem" class="is-danger" type="submit"><svg class="icon" aria-hidden="true"><use href="/icons.svg#logout"/></svg>Log out</button></form>
             </div>
           </div>

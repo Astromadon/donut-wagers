@@ -52,7 +52,7 @@ test('every navigation link opens its page without reloading the frame', async (
   await signIn(0);
   await page.goto(server.base);
   await page.evaluate(() => { window.sameDocument = true; window.background = document.querySelector('.backdrop > div'); });
-  for (const [name, path] of [['matches', '/matches'], ['tournaments', '/tournaments'], ['leaderboard', '/leaderboard'], ['shop', '/shop'], ['gift-cards', '/gift-cards'], ['referrals', '/referrals'], ['cashback', '/cashback'], ['profile', '/profile'], ['support', '/support'], ['settings', '/settings'], ['admin', '/admin']]) {
+  for (const [name, path] of [['matches', '/matches'], ['tournaments', '/tournaments'], ['leaderboard', '/leaderboard'], ['shop', '/shop'], ['gift-cards', '/gift-cards'], ['referrals', '/referrals'], ['cashback', '/cashback'], ['support', '/support'], ['admin', '/admin']]) {
     await page.locator(`.sidebar [data-nav="${name}"]`).click();
     await expect(page).toHaveURL(server.base + path);
     await expect(page.locator(`.sidebar [data-nav="${name}"]`)).toHaveAttribute('aria-current', 'page');
@@ -62,9 +62,14 @@ test('every navigation link opens its page without reloading the frame', async (
   await page.goBack();
   await expect(page).toHaveURL(`${server.base}/admin`);
   await page.goBack();
-  await expect(page).toHaveURL(`${server.base}/settings`);
+  await expect(page).toHaveURL(`${server.base}/support`);
   await page.goForward();
   await expect(page).toHaveURL(`${server.base}/admin`);
+  for (const [name, path] of [['Profile', '/profile'], ['Settings', '/settings']]) {
+    await page.locator('#profile-menu-toggle').click();
+    await page.locator('#profile-menu').getByRole('menuitem', { name }).click();
+    await expect(page).toHaveURL(server.base + path);
+  }
   expect(await page.evaluate(() => window.sameDocument && window.background === document.querySelector('.backdrop > div'))).toBe(true);
 });
 
