@@ -317,6 +317,55 @@ applyBackground();
 function applyAnnouncements() { document.documentElement.classList.toggle('hide-announcements', prefs.get('announcements') === 'hidden'); }
 applyAnnouncements();
 
+/* ---------- Holidays: Dec 1 to Jan 6 in the visitor's own time zone ---------- */
+const holidaySeason = (() => { const now = new Date(); return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6); })();
+const snow = (() => {
+  const canvas = $('#snow');
+  const context = canvas?.getContext('2d');
+  const flakes = []; let frame = 0; let width = 0; let height = 0; let last = 0;
+  const motionOk = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && prefs.get('background') !== 'still';
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = innerWidth; height = innerHeight;
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const wanted = Math.round(Math.min(220, (width * height) / 7000));
+    while (flakes.length < wanted) flakes.push(flake(Math.random() * height));
+    flakes.length = wanted;
+  }
+  function flake(y = -6) {
+    const r = 1 + Math.random() * 2.6;
+    return { x: Math.random() * width, y, r, speed: 18 + r * 16 + Math.random() * 14, sway: 10 + Math.random() * 22, phase: Math.random() * Math.PI * 2, alpha: 0.5 + Math.random() * 0.45 };
+  }
+  function draw(time) {
+    const step = Math.min((time - (last || time)) / 1000, 0.05); last = time;
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = '#fff';
+    for (const item of flakes) {
+      item.y += item.speed * step; item.phase += step * 0.9;
+      if (item.y - item.r > height) Object.assign(item, flake());
+      const x = (item.x + Math.sin(item.phase) * item.sway + width) % width;
+      context.globalAlpha = item.alpha;
+      context.beginPath(); context.arc(x, item.y, item.r, 0, Math.PI * 2); context.fill();
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; if (context) context.clearRect(0, 0, width, height); if (canvas) canvas.hidden = true; }
+  function start() {
+    if (!context || frame) return;
+    canvas.hidden = false; resize(); frame = requestAnimationFrame(draw);
+  }
+  addEventListener('resize', () => { if (frame) resize(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; last = 0; } else if (document.documentElement.classList.contains('holiday') && motionOk()) start(); });
+  return { start, stop, motionOk };
+})();
+function applyHoliday() {
+  const on = holidaySeason && prefs.get('holiday') !== 'off';
+  document.documentElement.classList.toggle('holiday', on);
+  if (on && snow.motionOk()) snow.start(); else snow.stop();
+}
+applyHoliday();
+
 /* ---------- Game selector ---------- */
 const games = { all: 'Minecraft', crystal: 'Crystal PvP', sword: 'Sword' };
 const gameListeners = new Set();

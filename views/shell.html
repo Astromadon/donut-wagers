@@ -23,12 +23,13 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="backdrop" aria-hidden="true"><div></div></div>
+  <canvas id="snow" aria-hidden="true" hidden></canvas>
   <div id="progress-bar" aria-hidden="true"></div>
   <div id="offline" class="offline" role="status" hidden><svg class="icon" aria-hidden="true"><use href="/icons.svg#alert"/></svg>You’re offline. This page may be out of date.</div>
   <div class="app">
     <div id="sidebar-scrim" class="scrim"></div>
     <aside id="sidebar" class="sidebar" aria-label="Site">
-      <a class="brand" href="/" aria-label="DonutWagers home"><img src="/dw-logo-128.png" alt="" width="34" height="34"><span class="label">DonutWagers</span></a>
+      <a class="brand" href="/" aria-label="DonutWagers home"><span class="brand-mark"><img src="/dw-logo-128.png" alt="" width="34" height="34"></span><span class="label">DonutWagers</span></a>
       <div class="menu-wrap game-wrap">
         <button id="game-toggle" class="game-select" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="game-menu" title="Choose a game mode"><span class="game-icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#box"/></svg></span><span id="game-name" class="label">Minecraft</span><svg class="icon label chevron" aria-hidden="true"><use href="/icons.svg#down"/></svg></button>
         <div id="game-menu" class="popover game-menu" role="menu" aria-label="Game mode">
@@ -60,7 +61,7 @@
     <div class="app-main">
       <header class="topbar">
         <button id="drawer-toggle" class="btn btn-quiet btn-icon" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg></button>
-        <a class="brand topbar-brand" href="/" aria-label="DonutWagers home"><img src="/dw-logo-128.png" alt="" width="32" height="32"></a>
+        <a class="brand topbar-brand" href="/" aria-label="DonutWagers home"><span class="brand-mark"><img src="/dw-logo-128.png" alt="" width="32" height="32"></span></a>
         <div class="player-search" role="search" data-auth-in>
           <svg class="icon" aria-hidden="true"><use href="/icons.svg#search"/></svg>
           <input id="player-search-input" class="input" type="search" placeholder="Search players" autocomplete="off" aria-label="Search players by Discord or Minecraft name" aria-controls="player-search-results">

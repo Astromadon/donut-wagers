@@ -7,6 +7,22 @@
 @keyframes drift { to { transform: translate3d(600px, 600px, 0); } }
 .still-background .backdrop > div { animation: none; will-change: auto; }
 .hide-announcements #announcement-feed { display: none; }
+
+/* Holidays (Dec 1 to Jan 6, see shell.js): snow, a Santa hat on the logo, and lights along the top bar. */
+/* Behind the content, in front of the patterned background: flakes never cover text. */
+#snow { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.brand-mark { position: relative; display: inline-flex; flex: none; }
+.holiday .brand-mark::after { content: ""; position: absolute; top: -13px; left: -9px; width: 30px; height: 26px; background: url('/santa-hat.svg') center / contain no-repeat; transform: rotate(-18deg); pointer-events: none; }
+.holiday .topbar::after { content: ""; position: absolute; inset: auto 0 -5px; height: 8px; pointer-events: none;
+  background:
+    radial-gradient(circle 3px at 12px 4px, #ff4d4d 90%, transparent) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle 3px at 36px 4px, #3ddc84 90%, transparent) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle 3px at 60px 4px, #ffbf0f 90%, transparent) 0 0 / 96px 8px repeat-x,
+    radial-gradient(circle 3px at 84px 4px, #5fb7ff 90%, transparent) 0 0 / 96px 8px repeat-x;
+  filter: drop-shadow(0 0 3px rgba(255, 220, 150, .55)); animation: twinkle 2.4s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
+.still-background.holiday .topbar::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .holiday .topbar::after { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .backdrop > div { animation: none !important; will-change: auto; } }
 
 #progress-bar { position: fixed; inset: 0 0 auto; z-index: 90; height: 2px; background: var(--accent); opacity: 0; transform: scaleX(0); transform-origin: left; }
