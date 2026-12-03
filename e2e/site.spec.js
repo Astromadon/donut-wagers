@@ -207,6 +207,22 @@ test('a new player: verification, age confirmation, and a break', async ({ page,
   await expect(page.locator('#break-status')).toContainText('You’re on a break until');
 });
 
+test('the animated background follows the device until the player chooses, then their choice wins', async ({ page, server, signIn }) => {
+  await signIn(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${server.base}/settings`);
+  const toggle = page.locator('#pref-background');
+  const animation = () => page.locator('.backdrop > div').evaluate((element) => getComputedStyle(element).animationName);
+  await expect(toggle).not.toBeChecked();
+  expect(await animation()).toBe('none');
+  await toggle.check();
+  await expect(page.locator('html')).toHaveClass(/force-motion/);
+  expect(await animation()).toBe('drift');
+  await page.reload();
+  await expect(toggle).toBeChecked();
+  expect(await animation()).toBe('drift');
+});
+
 test('profile tabs, settings, search, favorites, notifications, and filters all work', async ({ page, server, signIn }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await signIn(0);
@@ -216,6 +232,7 @@ test('profile tabs, settings, search, favorites, notifications, and filters all 
     await expect(page).toHaveURL(server.base + path);
     await expect(page.locator('.tab-pane:not([hidden])')).toContainText(text, { ignoreCase: true });
   }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(`${server.base}/settings`);
   await page.locator('#pref-background').uncheck();
   await expect(page.locator('html')).toHaveClass(/still-background/);

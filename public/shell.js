@@ -312,7 +312,8 @@ const prefs = {
   get(name) { try { return localStorage.getItem(`dw-${name}`); } catch { return null; } },
   set(name, value) { try { localStorage.setItem(`dw-${name}`, value); } catch { /* Private windows may block storage. */ } },
 };
-function applyBackground() { document.documentElement.classList.toggle('still-background', prefs.get('background') === 'still'); }
+// 'still' or 'moving' is the player's own choice and wins over the device; unset follows the device's reduce-motion setting.
+function applyBackground() { document.documentElement.classList.toggle('still-background', prefs.get('background') === 'still'); document.documentElement.classList.toggle('force-motion', prefs.get('background') === 'moving'); }
 applyBackground();
 function applyAnnouncements() { document.documentElement.classList.toggle('hide-announcements', prefs.get('announcements') === 'hidden'); }
 applyAnnouncements();
@@ -323,7 +324,7 @@ const snow = (() => {
   const canvas = $('#snow');
   const context = canvas?.getContext('2d');
   const flakes = []; let frame = 0; let width = 0; let height = 0; let last = 0;
-  const motionOk = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && prefs.get('background') !== 'still';
+  const motionOk = () => prefs.get('background') === 'moving' || (prefs.get('background') !== 'still' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     width = innerWidth; height = innerHeight;
