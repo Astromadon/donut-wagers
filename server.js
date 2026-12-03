@@ -1352,6 +1352,7 @@ const STATIC_FILES = {
   '/items/diamond-sword.png': 'image/png',
   '/icons.svg': 'image/svg+xml',
   '/pattern.svg': 'image/svg+xml',
+  '/santa-hat.svg': 'image/svg+xml',
   '/fonts/inter-latin.woff2': 'font/woff2',
   '/favicon.png': 'image/png',
   '/og-image.png': 'image/png',

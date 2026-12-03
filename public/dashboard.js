@@ -625,9 +625,12 @@ registerPage('app', (page) => {
     withBusy(button, async () => { await post('/api/minecraft/disconnect'); toast('Minecraft disconnected.'); await refreshViewer(); });
   }
   $('#pref-background').checked = prefs.get('background') !== 'still';
-  $('#pref-background').addEventListener('change', (event) => { prefs.set('background', event.target.checked ? 'moving' : 'still'); applyBackground(); });
+  $('#pref-background').addEventListener('change', (event) => { prefs.set('background', event.target.checked ? 'moving' : 'still'); applyBackground(); applyHoliday(); });
   $('#pref-announcements').checked = prefs.get('announcements') !== 'hidden';
   $('#pref-announcements').addEventListener('change', (event) => { prefs.set('announcements', event.target.checked ? 'shown' : 'hidden'); applyAnnouncements(); });
+  $('#pref-holiday-row').hidden = !holidaySeason;
+  $('#pref-holiday').checked = prefs.get('holiday') !== 'off';
+  $('#pref-holiday').addEventListener('change', (event) => { prefs.set('holiday', event.target.checked ? 'on' : 'off'); applyHoliday(); });
   $('#start-break').addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const select = $('#break-length');
