@@ -624,7 +624,8 @@ registerPage('app', (page) => {
     if (!await confirmDialog({ title: 'Disconnect Minecraft?', body: 'You’ll need to verify again before you can play, deposit, or withdraw.', confirm: 'Disconnect', danger: true })) return;
     withBusy(button, async () => { await post('/api/minecraft/disconnect'); toast('Minecraft disconnected.'); await refreshViewer(); });
   }
-  $('#pref-background').checked = prefs.get('background') !== 'still';
+  // Shows what the player actually sees: off when the device asks for less motion and they have not chosen.
+  $('#pref-background').checked = prefs.get('background') === 'moving' || (prefs.get('background') !== 'still' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   $('#pref-background').addEventListener('change', (event) => { prefs.set('background', event.target.checked ? 'moving' : 'still'); applyBackground(); applyHoliday(); });
   $('#pref-announcements').checked = prefs.get('announcements') !== 'hidden';
   $('#pref-announcements').addEventListener('change', (event) => { prefs.set('announcements', event.target.checked ? 'shown' : 'hidden'); applyAnnouncements(); });

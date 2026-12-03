@@ -22,8 +22,8 @@
   filter: drop-shadow(0 0 3px rgba(255, 220, 150, .55)); animation: twinkle 2.4s ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
 .still-background.holiday .topbar::after { animation: none; }
-@media (prefers-reduced-motion: reduce) { .holiday .topbar::after { animation: none; } }
-@media (prefers-reduced-motion: reduce) { .backdrop > div { animation: none !important; will-change: auto; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.force-motion).holiday .topbar::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :root:not(.force-motion) .backdrop > div { animation: none !important; will-change: auto; } }
 
 #progress-bar { position: fixed; inset: 0 0 auto; z-index: 90; height: 2px; background: var(--accent); opacity: 0; transform: scaleX(0); transform-origin: left; }
 #progress-bar.is-loading { opacity: 1; transform: scaleX(.8); transition: transform 4s cubic-bezier(.1, .7, .2, 1); }
